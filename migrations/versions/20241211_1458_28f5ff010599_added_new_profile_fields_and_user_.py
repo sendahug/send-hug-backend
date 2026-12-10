@@ -41,8 +41,7 @@ def upgrade():
         ),
         sa.PrimaryKeyConstraint("user_id"),
     )
-    op.execute(
-        """
+    op.execute("""
         INSERT INTO user_preferences (
             user_id, selected_character, auto_refresh_enabled, refresh_rate,
             push_enabled, last_updated_at
@@ -50,8 +49,7 @@ def upgrade():
         SELECT id, CAST(UPPER(selected_character) AS usericoncharacter), auto_refresh,
         refresh_rate, push_enabled, current_timestamp
         FROM users;
-        """
-    )
+        """)
     op.create_table(
         "users_icon_colours",
         sa.Column("user_id", sa.Integer(), autoincrement=False, nullable=False),
@@ -66,15 +64,13 @@ def upgrade():
         ),
         sa.PrimaryKeyConstraint("user_id", "icon_part"),
     )
-    op.execute(
-        """
+    op.execute("""
         INSERT INTO users_icon_colours
         SELECT u.id, CAST(UPPER(j.key) AS usericonpart), j.value
         FROM users AS u
         JOIN json_each_text(CAST(u.icon_colours AS json)) AS j
         ON true;
-        """
-    )
+        """)
     op.add_column("users", sa.Column("email", sa.String(length=75), nullable=True))
     op.execute("UPDATE users SET email = 'TEMP';")
     op.alter_column("users", "email", nullable=False)

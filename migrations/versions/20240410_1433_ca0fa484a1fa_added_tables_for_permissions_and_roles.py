@@ -47,8 +47,7 @@ def upgrade():
         sa.PrimaryKeyConstraint("role_id", "permission_id"),
     )
     # Insert the roles and permissions from Auth0
-    op.execute(
-        """
+    op.execute("""
         INSERT INTO permissions (permission, description) VALUES
         ('block:user', 'Block or unblock a user'),
         ('delete:any-post', 'Delete anyones post'),
@@ -65,24 +64,19 @@ def upgrade():
         ('patch:user', 'Edit user data'),
         ('patch:my-post', 'Edit my post'),
         ('post:user', 'Create a new user');
-        """
-    )
-    op.execute(
-        """
+        """)
+    op.execute("""
         INSERT INTO roles (name) VALUES ('admin'), ('moderator'),
         ('user'), ('new user');
-        """
-    )
-    op.execute(
-        """
+        """)
+    op.execute("""
         INSERT INTO roles_permissions_map (role_id, permission_id) VALUES
         (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9),
         (1, 10), (1, 11),
         (2, 3), (2, 12), (2, 4), (2, 13), (2, 6), (2, 7), (2, 8), (2, 10), (2, 11),
         (3, 3), (3, 12), (3, 14), (3, 13), (3, 6), (3, 7), (3, 8), (3, 10), (3, 11),
         (4, 12), (4, 14), (4, 13), (4, 15), (4, 10), (4, 11);
-        """
-    )
+        """)
     with op.batch_alter_table("users", schema=None) as batch_op:
         batch_op.add_column(sa.Column("role_id", sa.Integer(), nullable=True))
         batch_op.create_foreign_key(
@@ -93,16 +87,14 @@ def upgrade():
             onupdate="CASCADE",
             ondelete="SET NULL",
         )
-    op.execute(
-        """
+    op.execute("""
         UPDATE users SET role_id = CASE
             WHEN role = 'admin' THEN 1
             WHEN role = 'moderator' THEN 2
             WHEN role = 'user' THEN 3
             ELSE null
         END;
-        """
-    )
+        """)
 
     # ### end Alembic commands ###
 
