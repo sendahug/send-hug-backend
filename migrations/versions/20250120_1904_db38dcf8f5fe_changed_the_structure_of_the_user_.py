@@ -38,8 +38,7 @@ def upgrade():
         ),
         sa.PrimaryKeyConstraint("user_id"),
     )
-    op.execute(
-        """
+    op.execute("""
         INSERT INTO user_settings (user_id, auto_refresh_enabled, refresh_rate,
         push_enabled, email_notifications_enabled, message_notifications,
         hugs_digest_notifications, you_okay_notifications,
@@ -48,8 +47,7 @@ def upgrade():
         email_notifications_enabled, message_notifications, hugs_digest_notifications,
         you_okay_notifications, previous_interaction_notifications, last_updated_at
         FROM user_preferences;
-        """
-    )
+        """)
     op.drop_table("user_preferences")
     op.execute("UPDATE users SET selected_character = UPPER(selected_character);")
     op.alter_column(
@@ -145,8 +143,7 @@ def downgrade():
         ),
         sa.PrimaryKeyConstraint("user_id", name="user_preferences_pkey"),
     )
-    op.execute(
-        """
+    op.execute("""
         INSERT INTO user_preferences
         (user_id, selected_character, auto_refresh_enabled, refresh_rate, push_enabled,
         email_notifications_enabled, message_notifications, hugs_digest_notifications,
@@ -160,7 +157,6 @@ def downgrade():
         user_settings.previous_interaction_notifications, user_settings.last_updated_at
         FROM user_settings
         LEFT JOIN users ON users.id = user_settings.user_id;
-        """
-    )
+        """)
     op.drop_table("user_settings")
     # ### end Alembic commands ###
