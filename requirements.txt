@@ -10,7 +10,7 @@ firebase-admin==7.8.0
 
 # Vulnerability fixes
 # GHSA-6q48-6c7w-9gw2
-certifi>=2026.10.19
+certifi>=2026.11.20
 # CVE-2026-97689
 urllib3>=2.8.0
 # CVE-2026-57585
