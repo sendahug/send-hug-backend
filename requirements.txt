@@ -14,4 +14,4 @@ certifi>=2026.11.20
 # CVE-2026-97689
 urllib3>=2.8.0
 # CVE-2026-57585
-msgpack>=1.1.2
+msgpack>=1.2.4
