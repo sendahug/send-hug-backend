@@ -12,6 +12,6 @@ firebase-admin==7.8.0
 # GHSA-6q48-6c7w-9gw2
 certifi>=2026.11.20
 # CVE-2026-97689
-urllib3>=2.8.0
+urllib3>=2.8.1
 # CVE-2026-57585
 msgpack>=1.2.4
