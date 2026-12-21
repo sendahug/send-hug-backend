@@ -1,4 +1,4 @@
-alembic==1.18.4
+alembic==1.20.1
 quart==0.20.0
 quart-cors==0.8.0
 hypercorn==0.18.0
